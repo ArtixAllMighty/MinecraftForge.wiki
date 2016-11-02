@@ -11,16 +11,18 @@ onTabClicked determines what happens when you click your tab. you almost 100% of
 
 getTabContainer only determines what gui class this tab needs to be drawn in front of.
 
-			new SurvivalTabs("crafting_gui", new ItemStack(Blocks.CRAFTING_TABLE), GuiInventory.class) {
-				@Override
-				public void onTabClicked(EntityPlayerSP player) {
-					NETWORK.sendToServer(new OpenMyGuiClass());
-				}
-				@Override
-				public Class<? extends GuiContainer> getTabContainer() {
-					return GuiMyGuiClass.class;
-				}
-			};
+
+	new SurvivalTabs("crafting_gui", new ItemStack(Blocks.CRAFTING_TABLE), GuiInventory.class) {
+		@Override
+		public void onTabClicked(EntityPlayerSP player) {
+			NETWORK.sendToServer(new OpenCraftinggui());
+		}
+		@Override
+		public Class<? extends GuiContainer> getTabContainer() {
+			return GuiCrafting.class;
+		}
+	};  
+
 # 2.register it
 
 wait what ? instantiating automaticly registers it ? sweet !   
