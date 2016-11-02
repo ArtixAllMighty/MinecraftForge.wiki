@@ -2,7 +2,7 @@
 
 # 1. Instantiate a new SurvivalTab
 ### Things your SurvivalTab needs
-* a name : used to display the name when moused-over. (will be prefixed with )
+* a name : used to display the name when moused-over. (will be prefixed with "guiGroup." for unlockalized name)
 * an ItemStack OR ResourceLocation to draw an icon for the tab
 * a Class<? extends GuiContainer> to be registered too. (aka, when opening that gui, it will show your tab. probably will always be GuiInventory)
 * two methods that will automaticly implemented : onTabClicked and getTabContainer
@@ -14,11 +14,11 @@ getTabContainer only determines what gui class this tab needs to be drawn in fro
 			new SurvivalTabs("crafting_gui", new ItemStack(Blocks.CRAFTING_TABLE), GuiInventory.class) {
 				@Override
 				public void onTabClicked(EntityPlayerSP player) {
-					NETWORK.sendToServer(new OpenCraftinggui());
+					NETWORK.sendToServer(new OpenMyGuiClass());
 				}
 				@Override
 				public Class<? extends GuiContainer> getTabContainer() {
-					return GuiCrafting.class;
+					return GuiMyGuiClass.class;
 				}
 			};
 # 2.register it
