@@ -1,1 +1,2 @@
-Welcome to the MinecraftForge wiki!
+*[Tutorial : how to add a SurvivalTab]()
+*[Images]()
